@@ -1,5 +1,9 @@
 VDR Plugin 'osdteletext' Revision History
 -----------------------------------------
+2026-12-08: version 2.4.0
+- [pbiering] Plugin closes now with same key as openend (https://github.com/vdr-projects/vdr-plugin-osdteletext/issues/75)
+- [pbiering] Add headless Teletext page service v1 (https://github.com/vdr-projects/vdr-plugin-osdteletext/pull/74)
+
 2021-12-16: version 2.3.1
 - [pbiering] DrawMessage: use scaled font and border to avoid exceeding current TT-OSD size
 
