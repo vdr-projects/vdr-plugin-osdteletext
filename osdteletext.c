@@ -68,6 +68,7 @@ public:
   virtual void Stop(void);
   virtual void Housekeeping(void);
   virtual bool Service(const char *Id, void *Data = NULL);
+  virtual void MainThreadHook(void);
   virtual const char *MainMenuEntry(void);
   virtual cOsdObject *MainMenuAction(void);
   virtual cMenuSetupPage *SetupMenu(void);
@@ -484,8 +485,20 @@ const char *cPluginTeletextosd::MainMenuEntry(void)
    return ttSetup.HideMainMenu ? 0 : tr(MAINMENUENTRY);
 }
 
+void cPluginTeletextosd::MainThreadHook(void)
+{
+   // A normal close must not affect a later plugin invocation.
+   TeletextBrowser::closedThisLoop = false;
+}
+
 cOsdObject *cPluginTeletextosd::MainMenuAction(void)
 {
+   // VDR deletes the current OSD before invoking a plugin key macro.
+   // If it just deleted our browser, do not open it again.
+   if (TeletextBrowser::closedThisLoop) {
+      TeletextBrowser::closedThisLoop = false;
+      return NULL;
+   }
    // Perform the action when selected from the main VDR menu.
    return new TeletextBrowser(txtStatus,storage);
 }
