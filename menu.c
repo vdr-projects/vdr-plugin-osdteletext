@@ -84,7 +84,10 @@ TeletextBrowser::TeletextBrowser(cTxtStatus *txtSt,Storage *s)
 }
 
 
+bool TeletextBrowser::closedThisLoop = false;
+
 TeletextBrowser::~TeletextBrowser() {
+   closedThisLoop = true;
    DEBUG_OT("called");
 
    Display::Delete();
